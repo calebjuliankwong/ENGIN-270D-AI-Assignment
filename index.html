@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cravecraft Foods | Your Mid-Morning Moment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #faf8f5;
+      color: #2b2b2b;
+    }
+    header {
+      background: linear-gradient(135deg, #c89b3c, #f2d27a);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #2b2b2b;
+    }
+    section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .hero {
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+    .product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .product h3 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 22px;
+      margin: 15px 0;
+    }
+    button {
+      background-color: #c89b3c;
+      border: none;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    button:hover {
+      background-color: #b18834;
+    }
+    .checkout {
+      max-width: 500px;
+      margin: auto;
+    }
+    .checkout input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    footer {
+      background-color: #2b2b2b;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Cravecraft Foods</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#product">Product</a>
+    <a href="#checkout">Checkout</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h2>Your Mid-Morning Moment, Perfected</h2>
+  <p>
+    Cravecraft Foods is built around one simple truth: people snack because they crave something satisfying.
+    Our mission is to turn everyday breaks into indulgent, earned moments. We focus on bold, classic comfort
+    flavors crafted with care—no gimmicks, no diet claims—just snacks people genuinely want.
+  </p>
+</section>
+
+<section id="product" class="product">
+  <img src="./product.png" alt="Pre-Lunch Potato Chips">
+  <div>
+    <h3>Pre-Lunch Potato Chips</h3>
+    <p><strong>Garlic Parmesan Crunch</strong></p>
+    <p>
+      Thin, kettle-fried crisps coated in roasted garlic and nutty Parmesan. Designed for the 10–11 AM
+      hunger window when focus drops and lunch feels far away.
+    </p>
+    <p class="price">$3.49 / bag</p>
+    <button onclick="addToCart()">Add to Cart</button>
+    <p id="cartStatus"></p>
+  </div>
+</section>
+
+<section id="checkout" class="checkout">
+  <h2>Checkout</h2>
+  <p id="orderSummary">Your cart is empty.</p>
+  <input type="text" placeholder="Full Name" />
+  <input type="email" placeholder="Email Address" />
+  <input type="text" placeholder="Shipping Address" />
+  <input type="text" placeholder="Credit Card Number" />
+  <button onclick="placeOrder()">Place Order</button>
+  <p id="confirmation"></p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Cravecraft Foods. All rights reserved.</p>
+</footer>
+
+<script>
+  let cartCount = 0;
+
+  function addToCart() {
+    cartCount++;
+    document.getElementById('cartStatus').innerText = `Added to cart (${cartCount})`;
+    document.getElementById('orderSummary').innerText = `Pre-Lunch Potato Chips x ${cartCount} — $${(cartCount * 3.49).toFixed(2)}`;
+  }
+
+  function placeOrder() {
+    if (cartCount === 0) {
+      alert('Your cart is empty.');
+      return;
+    }
+    document.getElementById('confirmation').innerText = 'Thank you! Your mid-morning moment is on its way.';
+    cartCount = 0;
+    document.getElementById('orderSummary').innerText = 'Your cart is empty.';
+    document.getElementById('cartStatus').innerText = '';
+  }
+</script>
+
+</body>
+</html>
